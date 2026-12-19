@@ -1,6 +1,40 @@
 # 👤 ms-usuarios — Microservicio de Usuarios
 
+![Java](https://img.shields.io/badge/Java-21-ED8B00?style=flat&logo=openjdk&logoColor=white)
+![Spring Boot](https://img.shields.io/badge/Spring_Boot-3.5-6DB33F?style=flat&logo=springboot&logoColor=white)
+![Spring Security](https://img.shields.io/badge/Spring_Security-JWT-6DB33F?style=flat&logo=springsecurity&logoColor=white)
+![MySQL](https://img.shields.io/badge/MySQL-8-4479A1?style=flat&logo=mysql&logoColor=white)
+![JUnit](https://img.shields.io/badge/JUnit_5-Mockito-25A162?style=flat&logo=junit5&logoColor=white)
+![Swagger](https://img.shields.io/badge/Swagger-OpenAPI-85EA2D?style=flat&logo=swagger&logoColor=black)
+
 Microservicio encargado de la gestión y autenticación de usuarios para la plataforma **Donaton**, desarrollada con arquitectura de microservicios.
+
+---
+
+## 🏗️ Arquitectura del ecosistema Donaton
+
+`ms-usuarios` es el microservicio de identidad de **Donaton**, un sistema
+inteligente de coordinación de ayuda humanitaria. Forma parte de un conjunto
+de servicios que comparten un **BFF Gateway** con validación JWT:
+
+| Servicio | Puerto | Función |
+|---|---|---|
+| **[ms-usuarios](https://github.com/danibhern/ms-usuarios)** | 8081 | **Este repo** — Autenticación y gestión de usuarios |
+| [donaton-ms-necesidades](https://github.com/danibhern/donaton-ms-necesidades) | 8083 | Registro de necesidades en terreno |
+| ms-donaciones | 8082 | Registro de donaciones |
+| BFF Gateway | 8080 | Puerta de entrada: valida JWT + Circuit Breaker |
+| Frontend | 5173 | SPA React + Vite |
+
+```text
+Frontend (5173)
+     │
+     ▼
+BFF Gateway (8080)  ←  valida JWT + Circuit Breaker
+     │
+     ├──► ms-usuarios (8081)   →  dbusuarios   (MySQL 3306)
+     ├──► ms-donaciones (8082) →  dbdonaciones (MySQL 3306)
+     └──► ms-necesidades (8083)→  dbnecesidades(MySQL 3306)
+```
 
 ---
 

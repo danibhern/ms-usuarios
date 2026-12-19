@@ -15,3 +15,21 @@ buildNumber.properties
 .project
 # JDT-specific (Eclipse Java Development Tools)
 .classpath
+
+# Archivos del sistema operativo
+.DS_Store
+Thumbs.db
+
+# IntelliJ IDEA (configuración local)
+.idea/
+*.iml
+*.iws
+*.ipr
+
+# VS Code
+.vscode/
+
+# Variables de entorno y logs
+.env
+.env.*
+*.log
